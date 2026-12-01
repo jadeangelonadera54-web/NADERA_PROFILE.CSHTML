@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/NADERA_PROFILE.CSHTML.styles.css" asp-append-version="true" />
+</head>
+<body id="top">
+    <div class="ambient-grid" aria-hidden="true"></div>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <nav class="nav-shell container">
+            <a class="brand-mark" asp-page="/Index">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span class="brand-text">NADERA<span class="brand-ext">.CSHTML</span></span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links" data-nav-menu>
+                <a href="#about" class="nav-link-item">Overview</a>
+                <a href="#stack" class="nav-link-item">Capabilities</a>
+                <a href="#projects" class="nav-link-item">Work</a>
+                <a href="#timeline" class="nav-link-item">Timeline</a>
+                <a href="#contact" class="nav-cta">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-left">
+                <span class="mono-label">NADERA_PROFILE.CSHTML</span>
+                <span class="footer-sep">/</span>
+                <span>ASP.NET Core Razor Pages</span>
+            </div>
+            <div class="footer-right">
+                <span class="mono-label">MANILA <span data-local-time>--:--:--</span></span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

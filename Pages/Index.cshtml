@@ -1,0 +1,257 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = $"{Model.Profile.FullName} — {Model.Profile.Role}";
+}
+
+<!-- HERO -->
+<section id="about" class="hero-section">
+    <div class="container">
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <div class="status-pill reveal" style="--delay: 0ms;">
+                    <span class="pulse-dot" aria-hidden="true"></span>
+                    <span>@Model.Profile.Availability</span>
+                    <span class="pill-divider" aria-hidden="true"></span>
+                    <span class="mono-muted">@Model.Profile.Location</span>
+                </div>
+
+                <div class="hero-identity reveal" style="--delay: 40ms;">@Model.Profile.FullName.ToUpperInvariant()</div>
+
+                <h1 class="hero-title reveal" style="--delay: 80ms;">
+                    @Model.Profile.Headline
+                </h1>
+
+                <p class="hero-summary reveal" style="--delay: 160ms;">
+                    @Model.Profile.Summary
+                </p>
+
+                <div class="hero-actions reveal" style="--delay: 220ms;">
+                    <a href="#projects" class="btn-crimson">
+                        <span>Explore Work</span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                    <a href="#contact" class="btn-obsidian">Contact</a>
+                    <div class="hero-socials">
+                        <a href="@Model.Profile.GitHubUrl" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">GitHub</a>
+                        <a href="@Model.Profile.LinkedInUrl" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">LinkedIn</a>
+                    </div>
+                </div>
+
+                <div class="metrics-strip reveal" style="--delay: 280ms;">
+                    @foreach (var metric in Model.Profile.Metrics)
+                    {
+                        <div class="metric-cell">
+                            <div class="metric-value">@metric.Value</div>
+                            <div class="metric-label">@metric.Label</div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="hero-portrait-wrap reveal" style="--delay: 140ms;">
+                <div class="portrait-frame" data-tilt>
+                    <span class="corner tl" aria-hidden="true"></span>
+                    <span class="corner tr" aria-hidden="true"></span>
+                    <span class="corner bl" aria-hidden="true"></span>
+                    <span class="corner br" aria-hidden="true"></span>
+
+                    <div class="portrait-inner">
+                        <img src="@Model.Profile.AvatarPath"
+                             alt="@Model.Profile.FullName — @Model.Profile.Role"
+                             class="portrait-img" />
+                        <div class="portrait-scrim" aria-hidden="true"></div>
+                        <div class="portrait-caption">
+                            <div>
+                                <div class="portrait-name">@Model.Profile.FullName.ToUpperInvariant()</div>
+                                <div class="portrait-role">@Model.Profile.Role</div>
+                            </div>
+                            <span class="portrait-tag">RAZOR // C#</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="stack" class="section-block">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-kicker">01 / CAPABILITIES</span>
+            <h2 class="section-title">Technical Architecture &amp; Craft</h2>
+        </div>
+
+        <div class="capabilities-grid">
+            @foreach (var group in Model.Profile.SkillGroups)
+            {
+                <article class="surface-card spotlight-card reveal">
+                    <div class="card-top">
+                        <span class="mono-index">@group.Code</span>
+                        <span class="card-accent-line" aria-hidden="true"></span>
+                    </div>
+                    <h3 class="card-heading">@group.Category</h3>
+                    <ul class="skill-list">
+                        @foreach (var skill in group.Items)
+                        {
+                            <li>
+                                <span class="skill-marker" aria-hidden="true"></span>
+                                <span>@skill</span>
+                            </li>
+                        }
+                    </ul>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- SELECTED WORK -->
+<section id="projects" class="section-block">
+    <div class="container">
+        <div class="section-header-row reveal">
+            <div>
+                <span class="section-kicker">02 / SELECTED WORK</span>
+                <h2 class="section-title">Projects &amp; Systems</h2>
+            </div>
+
+            <div class="filter-group" role="tablist" aria-label="Filter projects by category">
+                <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="Web">Web</button>
+                <button type="button" class="filter-btn" data-filter="Systems">Systems</button>
+                <button type="button" class="filter-btn" data-filter="UI">UI</button>
+            </div>
+        </div>
+
+        <div class="projects-grid">
+            @foreach (var project in Model.Profile.Projects)
+            {
+                <article class="surface-card project-card spotlight-card reveal" data-category="@project.Category">
+                    <div class="project-meta">
+                        <span class="project-category">@project.Category</span>
+                        <span class="mono-muted">@project.Year</span>
+                    </div>
+                    <h3 class="project-title">@project.Title</h3>
+                    <p class="project-summary">@project.Summary</p>
+                    <div class="project-footer">
+                        <div class="stack-pills">
+                            @foreach (var tech in project.Stack)
+                            {
+                                <span class="stack-pill">@tech</span>
+                            }
+                        </div>
+                        <div class="project-links">
+                            @if (!string.IsNullOrWhiteSpace(project.LiveUrl))
+                            {
+                                <a href="@project.LiveUrl" class="text-link">Live</a>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(project.RepoUrl))
+                            {
+                                <a href="@project.RepoUrl" target="_blank" rel="noopener noreferrer" class="text-link">Source</a>
+                            }
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" class="section-block">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-kicker">03 / PROGRESSION</span>
+            <h2 class="section-title">Experience &amp; Focus</h2>
+        </div>
+
+        <div class="timeline-list">
+            @foreach (var item in Model.Profile.Timeline)
+            {
+                <div class="timeline-row reveal">
+                    <div class="timeline-period mono-muted">@item.Period</div>
+                    <div class="timeline-marker" aria-hidden="true"><span></span></div>
+                    <div class="timeline-content surface-card">
+                        <div class="timeline-org">@item.Organization</div>
+                        <h3 class="timeline-role">@item.Role</h3>
+                        <p class="timeline-desc">@item.Description</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-block section-last">
+    <div class="container">
+        <div class="contact-grid">
+            <div class="contact-info reveal">
+                <span class="section-kicker">04 / CONTACT</span>
+                <h2 class="section-title">Start a Conversation</h2>
+                <p class="contact-copy">
+                    Available for software engineering collaborations, ASP.NET Core web builds, and UI architecture work.
+                </p>
+
+                <div class="contact-direct">
+                    <div class="direct-label">Direct Email</div>
+                    <div class="direct-row">
+                        <a href="mailto:@Model.Profile.Email" class="direct-email">@Model.Profile.Email</a>
+                        <button type="button" class="copy-btn" data-copy="@Model.Profile.Email">Copy</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="surface-card contact-card reveal">
+                @if (!string.IsNullOrWhiteSpace(Model.ContactSuccessMessage))
+                {
+                    <div class="alert-crimson" role="status">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span>@Model.ContactSuccessMessage</span>
+                    </div>
+                }
+
+                <form method="post" asp-page-handler="Contact" class="contact-form" novalidate>
+                    <div class="form-row-two">
+                        <div class="field-group">
+                            <label asp-for="Contact.Name" class="field-label"></label>
+                            <input asp-for="Contact.Name" class="field-input" placeholder="Your name" />
+                            <span asp-validation-for="Contact.Name" class="field-error"></span>
+                        </div>
+                        <div class="field-group">
+                            <label asp-for="Contact.Email" class="field-label"></label>
+                            <input asp-for="Contact.Email" class="field-input" placeholder="you@domain.com" />
+                            <span asp-validation-for="Contact.Email" class="field-error"></span>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label asp-for="Contact.Subject" class="field-label"></label>
+                        <input asp-for="Contact.Subject" class="field-input" placeholder="Project inquiry, collaboration, etc." />
+                        <span asp-validation-for="Contact.Subject" class="field-error"></span>
+                    </div>
+
+                    <div class="field-group">
+                        <label asp-for="Contact.Message" class="field-label"></label>
+                        <textarea asp-for="Contact.Message" rows="4" class="field-input" placeholder="Tell me about what you're building..."></textarea>
+                        <span asp-validation-for="Contact.Message" class="field-error"></span>
+                    </div>
+
+                    <button type="submit" class="btn-crimson btn-submit">
+                        <span>Send Message</span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                            <path d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
